@@ -70,7 +70,7 @@
       rather than Maven Central. Two independent lines — Fastboard is a UI layer over Whiteboard
       and versions separately.
     -->
-    <AgoraWhiteboardVersion>2.16.134</AgoraWhiteboardVersion>
+    <AgoraWhiteboardVersion>2.16.137</AgoraWhiteboardVersion>
     <AgoraWhiteboardBindingRevision>1</AgoraWhiteboardBindingRevision>
     <AgoraFastboardVersion>1.8.2</AgoraFastboardVersion>
     <AgoraFastboardBindingRevision>1</AgoraFastboardBindingRevision>

@@ -23,7 +23,7 @@
 # <groupId>:<artifactId>:<version>  <sha256>
 com.github.netless-io:DSBridge-Android:nl_dsb_v3.0.4  fcd75ca02c2b105356e33b10dce62088babee8cfd9e119ddd6c02a26706b9d8b
 com.github.netless-io:fastboard-android:1.8.2  27e98ef5a67100d919f91ffddb38ff5a594397ce57a67778635484d3748dbc87
-com.github.netless-io:whiteboard-android:2.16.134  a60a4addc7d9c06a60522d4376982d8109be16ecf9cf1f2727122f30df32d92a
+com.github.netless-io:whiteboard-android:2.16.137  12d26ed9c4a3ebbdf32fc203b0f81a48f661d6ed6aff25e5561fc34879970cac
 io.agora.infra:aosl:1.3.5  e20092a5c28bbe72e3350dc6b1740979f624294d4de26139329a928a0df53f26
 io.agora.rtc:aiaec:4.6.4  ec4dbd62b9660f4d793f1bc28bf47b5629cec63c9ad865ea42c0fcbc31fef5da
 io.agora.rtc:ains:4.6.4  d71eb64c61ec9967710353443464be9dbdc9bf4848cc8381c0108d774c20bc9b
