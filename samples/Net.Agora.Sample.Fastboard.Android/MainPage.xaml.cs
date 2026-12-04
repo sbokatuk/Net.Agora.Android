@@ -30,7 +30,11 @@ public partial class MainPage : ContentPage
         ["us-sv"] = FastRegion.UsSv!,
         ["sg"] = FastRegion.Sg!,
         ["in-mum"] = FastRegion.InMum!,
+        ["eu"] = FastRegion.Eu!,
+        // Deprecated in 1.8.3 in favour of Eu (Frankfurt). netless still maps it, so it stays here.
+#pragma warning disable CS0618
         ["gb-lon"] = FastRegion.GbLon!,
+#pragma warning restore CS0618
     };
 
     private FastRoom? _fastRoom;
@@ -191,6 +195,24 @@ public partial class MainPage : ContentPage
         public void OnOverlayChanged(int key)
         {
             // Not shown: this sample registers no custom overlays.
+        }
+
+        // The upload-queue callbacks from 1.8.4. Default methods in Java, but a .NET listener that
+        // leaves them out crashes the app with java.lang.AbstractMethodError as soon as Fastboard
+        // forwards one, and leaving a room does.
+        public void OnIllusionQueuePressure(ActionQueueEvent.Pressure e)
+        {
+            // Not shown: this sample doesn't pause drawing under upload pressure.
+        }
+
+        public void OnActionQueueError(ActionQueueEvent.Error e)
+        {
+            // Not shown: this sample doesn't use the action queue.
+        }
+
+        public void OnActionFrameResult(ActionQueueEvent.FrameResult e)
+        {
+            // Not shown: per-frame results are off unless RoomParams.EnableActionFrameResult is set.
         }
     }
 }
