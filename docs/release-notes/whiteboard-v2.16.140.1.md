@@ -82,10 +82,14 @@ at 2.16.140, the annotated tag peels to `75ab8e0`, and `WhiteSdk` reports that v
 
 ### Fastboard
 
-`Net.Agora.Fastboard.Android` 1.8.2.1 picks this release up: its dependency on this package has a
-minimum and no maximum. Joining, leaving and joining again with its toolbar were tested on this
-pairing. Fastboard 1.8.4 is built against `whiteboard-android` 2.16.140, so
-`Net.Agora.Fastboard.Android` 1.8.4.1 needs this release and follows it.
+`Net.Agora.Fastboard.Android` 1.8.2.1 works with this release: joining, leaving and joining again
+with its toolbar were tested on this pairing. It does not bring it in by itself, though. Its
+dependency on this package is a minimum of 2.16.134.1, and NuGet restores the lowest version that
+satisfies it, so an app gets 2.16.140.1 only by referencing `Net.Agora.Whiteboard.Android`
+2.16.140.1 directly, or through `Net.Agora.Fastboard.Android` 1.8.4.1. Either way, the app's room
+and callback listeners must then implement the new methods described under Breaking. Fastboard
+1.8.4 is built against `whiteboard-android` 2.16.140, so `Net.Agora.Fastboard.Android` 1.8.4.1
+needs this release and follows it.
 
 ## Packages
 
