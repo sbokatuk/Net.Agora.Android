@@ -247,5 +247,23 @@ public partial class MainPage : ContentPage
         {
             // Not shown: this sample tracks phase and errors only.
         }
+
+        // The upload-queue callbacks from 2.16.140. They have default bodies in Java, but a .NET
+        // listener has to implement them anyway: one that leaves them out crashes the app with
+        // java.lang.AbstractMethodError as soon as the SDK raises one, and leaving a room does.
+        public void OnIllusionQueuePressure(ActionQueueEvent.Pressure e)
+        {
+            // Not shown: this sample doesn't throttle drawing under upload pressure.
+        }
+
+        public void OnActionQueueError(ActionQueueEvent.Error e)
+        {
+            // Not shown: this sample doesn't use the action queue.
+        }
+
+        public void OnActionFrameResult(ActionQueueEvent.FrameResult e)
+        {
+            // Not shown: per-frame results are off unless RoomParams asks for them.
+        }
     }
 }
