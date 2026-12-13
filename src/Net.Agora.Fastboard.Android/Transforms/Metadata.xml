@@ -52,4 +52,9 @@
   <remove-node path="/api/package[@name='io.agora.board.fast']/class[@name='FastReplay']" />
   <remove-node path="/api/package[@name='io.agora.board.fast.internal']/class[@name='FastReplayContext']" />
   <remove-node path="/api/package[@name='io.agora.board.fast.model']/class[@name='FastReplayOptions']" />
+
+  <!-- A managed listener must supply these callbacks for its Java callable wrapper. -->
+  <attr path="/api/package[@name='io.agora.board.fast']/interface[@name='FastRoomListener']/method[@name='onIllusionQueuePressure']" name="abstract">true</attr>
+  <attr path="/api/package[@name='io.agora.board.fast']/interface[@name='FastRoomListener']/method[@name='onActionQueueError']" name="abstract">true</attr>
+  <attr path="/api/package[@name='io.agora.board.fast']/interface[@name='FastRoomListener']/method[@name='onActionFrameResult']" name="abstract">true</attr>
 </metadata>

@@ -12,10 +12,9 @@ It needs `Net.Agora.Whiteboard.Android` 2.16.140.1. Fastboard 1.8.4 is built aga
 ### Breaking: implement the new listener methods
 
 `IFastRoomListener` gains `OnIllusionQueuePressure`, `OnActionQueueError` and `OnActionFrameResult`.
-They have default bodies in Java, but a .NET class that implements the listener and leaves one of them
-out crashes the app with `Java.Lang.AbstractMethodError` when Fastboard forwards that event. Leaving a
-room raises `OnIllusionQueuePressure`, so the sample, unchanged, crashed on its first `Disconnect`.
-Implement all three, even as empty methods. The sample's listener now does.
+The .NET interface requires all three methods at compile time. Add them to existing listeners when
+upgrading. Empty implementations work for applications that do not use upload queue events.
+This ensures Android generates the callbacks Fastboard invokes, including the pressure event on disconnect.
 
 Fastboard 1.8.3 also forwards `OnRoomInitializationProgress` and `OnPreloadStateChange` to the
 `ICommonCallback` an app passes to `FastRoom.SetCommonCallback`. The Whiteboard 2.16.140.1 release

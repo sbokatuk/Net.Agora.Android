@@ -21,6 +21,17 @@ public class BindingApiTests
     }
 
     [Theory]
+    [MemberData(nameof(Packages.Frameworks), MemberType = typeof(Packages))]
+    public void FastboardListenerRequiresUploadQueueCallbacks(string tfm)
+    {
+        using var api = OpenBinding(Packages.Fastboard, tfm);
+        var required = api.AbstractMethodsOf("Agora.Fastboard.IFastRoomListener");
+        Assert.Contains("OnIllusionQueuePressure", required);
+        Assert.Contains("OnActionQueueError", required);
+        Assert.Contains("OnActionFrameResult", required);
+    }
+
+    [Theory]
     [MemberData(nameof(Packages.PackageFrameworks), MemberType = typeof(Packages))]
     public void Binding_exposes_the_core_types(string packageId, string tfm)
     {
