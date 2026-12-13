@@ -72,7 +72,7 @@
     -->
     <AgoraWhiteboardVersion>2.16.140</AgoraWhiteboardVersion>
     <AgoraWhiteboardBindingRevision>1</AgoraWhiteboardBindingRevision>
-    <AgoraFastboardVersion>1.8.2</AgoraFastboardVersion>
+    <AgoraFastboardVersion>1.8.4</AgoraFastboardVersion>
     <AgoraFastboardBindingRevision>1</AgoraFastboardBindingRevision>
     <!--
       The default for projects that do not pick their own line (tests, and the Video binding

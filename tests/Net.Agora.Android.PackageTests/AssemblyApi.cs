@@ -38,6 +38,13 @@ public sealed class AssemblyApi : IDisposable
             .ToList();
     }
 
+    public IReadOnlyList<string> AbstractMethodsOf(string typeFullName) =>
+        FindType(typeFullName).GetMethods()
+            .Select(_metadata.GetMethodDefinition)
+            .Where(method => (method.Attributes & MethodAttributes.Abstract) != 0)
+            .Select(method => _metadata.GetString(method.Name))
+            .ToList();
+
     public IReadOnlyList<string> PropertiesOf(string typeFullName)
     {
         var type = FindType(typeFullName);
