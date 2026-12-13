@@ -52,6 +52,7 @@ sha256_of() {
 coordinates() {
     python3 - "$ROOT" <<'PYEOF'
 import re, sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 root = Path(sys.argv[1])
@@ -87,15 +88,13 @@ for csproj in sorted(root.glob("src/*/*.csproj")):
         continue
 
     version = resolve(read("AgoraNativeVersion") or "")
-    repository = read("AgoraMavenRepository") or "Central"
+    repository = resolve(read("AgoraMavenRepository") or "Central")
     print(f"{group}:{artifact}:{version}:{repository}")
 
-    # Extra rows, e.g. <AgoraMavenArtifact Include="io.agora.infra:aosl" Version="$(AgoraAoslVersion)" />
-    for extra in re.finditer(
-            r'<AgoraMavenArtifact\s+Include="([^:"]+):([^"]+)"\s+Version="([^"]+)"'
-            r'(?:[^>]*?Repository="([^"]+)")?', text):
-        print(f"{extra.group(1)}:{extra.group(2)}:{resolve(extra.group(3))}:"
-              f"{extra.group(4) or repository}")
+    for row in ET.fromstring(text).findall(".//AgoraMavenArtifact[@Include]"):
+        version = resolve(row.attrib["Version"])
+        repository = resolve(row.get("Repository", "Central"))
+        print(f"{row.attrib['Include']}:{version}:{repository}")
 PYEOF
 }
 

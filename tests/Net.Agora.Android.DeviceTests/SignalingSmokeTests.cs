@@ -166,9 +166,7 @@ public static class SmokeTests
 
     private static void ReleasesTheClient()
     {
-        // Static, like Create: the client is a process-wide singleton. Returning at all is the
-        // assertion.
-        RtmClient.Release();
+        Client.Release();
         _client = null;
 
         Report("client released");

@@ -13,6 +13,7 @@
       carry the same Java classes, so referencing both fails the build at dex merge. That mirrors
       Agora's own artifacts, where an app picks voice-sdk or full-sdk, never both.
     -->
+    <AgoraMavenRepository>$(AgoraRtcMavenRepository)</AgoraMavenRepository>
     <AgoraGroupId>io.agora.rtc</AgoraGroupId>
     <AgoraArtifact>voice-rtc-basic</AgoraArtifact>
     <AgoraNativeVersion>$(AgoraVoiceVersion)</AgoraNativeVersion>
@@ -37,7 +38,7 @@
     when the two differ. One property is what makes "the same" mechanical rather than a promise.
   -->
   <ItemGroup>
-    <AgoraMavenArtifact Include="io.agora.infra:aosl" Version="$(AgoraAoslVersion)" Bind="false" />
+    <AgoraMavenArtifact Include="io.agora.infra:aosl" Version="$(AgoraAoslVersion)" Repository="$(AgoraRtcMavenRepository)" Bind="false" />
   </ItemGroup>
 
   <!--

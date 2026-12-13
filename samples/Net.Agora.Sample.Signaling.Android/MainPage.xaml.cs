@@ -64,7 +64,7 @@ public partial class MainPage : ContentPage
             _channel = channel;
 
             _client.MessageEvent += OnMessage;
-            _client.ConnectionStateChanged += (_, change) => Append($"connection: {change.State}");
+            _client.LinkStateEvent += (_, change) => Append($"connection: {change.Event.CurrentState}");
             _client.TokenPrivilegeWillExpire += (_, _) => Append("token expires soon — renew it");
 
             // Falls back to the App ID as the token when the field is left blank — an
@@ -121,8 +121,7 @@ public partial class MainPage : ContentPage
             _client.Logout(null);
         }
 
-        // RtmClient is a process-wide singleton, released rather than disposed.
-        RtmClient.Release();
+        _client?.Release();
         _client = null;
         _channel = null;
         Append("logged out");
@@ -153,7 +152,7 @@ public partial class MainPage : ContentPage
 
     private void Reset()
     {
-        RtmClient.Release();
+        _client?.Release();
         _client = null;
         _channel = null;
         MainThread.BeginInvokeOnMainThread(() => LoginButton.IsEnabled = true);

@@ -17,9 +17,9 @@
 # so both are checked: Agora has shipped one without the other before.
 #
 # group	label	kind	pin	locator	confirm
-RTC	Agora RTC (Video)	maven	AgoraVideoVersion	io.agora.rtc:full-sdk:aar	-
-RTC	Agora RTC (Voice)	maven	AgoraVoiceVersion	io.agora.rtc:voice-sdk:aar	-
-Signaling	Agora Signaling (RTM)	maven	AgoraSignalingVersion	io.agora:agora-rtm:aar	-
+RTC	Agora RTC (Video)	maven	AgoraVideoVersion	io.agora.rtc:full-rtc-basic:aar@https://download.agora.io/maven	-
+RTC	Agora RTC (Voice)	maven	AgoraVoiceVersion	io.agora.rtc:voice-rtc-basic:aar@https://download.agora.io/maven	-
+Signaling	Agora Signaling (RTM)	maven	AgoraSignalingVersion	io.agora.rtm:rtm-sdk-lite:aar@https://download.agora.io/maven	-
 Chat	Agora Chat	maven	AgoraChatVersion	io.agora.rtc:chat-sdk:aar	-
 IoT	Agora IoT	github-release	AgoraIoTVersion	AgoraIO-Community/ag-iot-android-app:s/^release_//	https://github.com/AgoraIO-Community/ag-iot-android-app/releases/download/release_{version}/iotsdk20-release.aar
 # netless's, not Agora's own, and resolved from JitPack rather than Central - see the projects'

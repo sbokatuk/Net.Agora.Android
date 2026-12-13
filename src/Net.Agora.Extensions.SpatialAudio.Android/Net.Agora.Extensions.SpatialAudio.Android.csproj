@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <AgoraPackageName>Extensions.SpatialAudio</AgoraPackageName>
+    <AgoraMavenRepository>$(AgoraRtcMavenRepository)</AgoraMavenRepository>
     <AgoraGroupId>io.agora.rtc</AgoraGroupId>
     <AgoraArtifact>spatial-audio</AgoraArtifact>
     <!--
