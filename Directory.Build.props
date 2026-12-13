@@ -15,40 +15,21 @@
       The fourth component belongs to this repository and increments whenever the binding or
       packaging changes while the native artifact stays put.
     -->
-    <AgoraVideoVersion>4.6.4</AgoraVideoVersion>
+    <AgoraVideoVersion>4.7.1</AgoraVideoVersion>
     <AgoraVideoBindingRevision>1</AgoraVideoBindingRevision>
-    <AgoraVoiceVersion>4.6.4</AgoraVoiceVersion>
+    <AgoraVoiceVersion>4.7.1</AgoraVoiceVersion>
     <AgoraVoiceBindingRevision>1</AgoraVoiceBindingRevision>
     <!--
       Signaling (RTM) is a different product with its own native version line — 2.2.x, nothing to
       do with the RTC 4.6.x line above. See build/BuildNugets.sh for how releases handle packages
       whose versions do not move together.
     -->
-    <AgoraSignalingVersion>2.2.6</AgoraSignalingVersion>
-    <AgoraSignalingBindingRevision>3</AgoraSignalingBindingRevision>
-    <!--
-      io.agora:agora-rtm's own .pom declares no dependencies at all, unlike io.agora.rtc's RTC
-      artifacts: rather than depending on io.agora.infra:aosl the proper Maven way, it vendors its
-      own (older) copy of libaosl.so directly inside its .aar's jni/ directory. That copy is
-      missing symbols (aosl_ref_magic and friends) the RTC engine's libagora-rtc-sdk.so needs, so
-      an app referencing both Video/Voice and Signaling can end up with either aosl at
-      lib/<abi>/libaosl.so depending on native-library merge order — and RtcEngine.Create()
-      returns null silently when the older one wins. See
-      Net.Agora.Signaling.Android.csproj (AgoraStripAarFileName) for the fix: Signaling now also
-      takes an explicit io.agora.infra:aosl dependency at this same version, with agora-rtm's own
-      stale copy stripped from the packed .aar so only one, compatible aosl ever ships.
-
-      Pinned separately from AgoraVideoVersion/AgoraVoiceVersion above because nothing ties this
-      version to theirs — it merely happens to match today (verified against both RTC pods' own
-      .pom files). Bumping either RTC version means re-checking this pin against that release's
-      .pom.
-
-      All three projects that reference aosl — Video, Voice and Signaling — read this one property
-      rather than a literal, which is the point: the bug it exists to prevent is those copies
-      differing, and one property cannot differ from itself. The package tests still assert the
-      packed result, since a project could always stop using it.
-    -->
-    <AgoraAoslVersion>1.3.5</AgoraAoslVersion>
+    <AgoraSignalingVersion>2.3.1</AgoraSignalingVersion>
+    <AgoraSignalingBindingRevision>1</AgoraSignalingBindingRevision>
+    <!-- RTC and Signaling share one libaosl.so in the consumer APK. RTC 4.7.1 requires
+         1.3.16, and RTM Lite ships the signaling engine separately from its infra library. -->
+    <AgoraAoslVersion>1.3.16</AgoraAoslVersion>
+    <AgoraRtcMavenRepository>https://download.agora.io/maven</AgoraRtcMavenRepository>
     <!--
       Chat is a third product on a third native line — 1.4.x. It is the rebranded Easemob/Hyphenate
       IM SDK, which is why its Java classes carry EM-prefixed names in places and its iOS podspec

@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <AgoraPackageName>Extensions.ClearVision</AgoraPackageName>
+    <AgoraMavenRepository>$(AgoraRtcMavenRepository)</AgoraMavenRepository>
     <AgoraGroupId>io.agora.rtc</AgoraGroupId>
     <AgoraArtifact>clear-vision</AgoraArtifact>
     <!--

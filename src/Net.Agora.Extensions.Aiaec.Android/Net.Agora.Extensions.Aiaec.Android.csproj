@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <AgoraPackageName>Extensions.Aiaec</AgoraPackageName>
+    <AgoraMavenRepository>$(AgoraRtcMavenRepository)</AgoraMavenRepository>
     <AgoraGroupId>io.agora.rtc</AgoraGroupId>
     <AgoraArtifact>aiaec</AgoraArtifact>
     <!--

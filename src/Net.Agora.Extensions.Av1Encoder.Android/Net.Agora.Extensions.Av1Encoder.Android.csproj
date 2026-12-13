@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <AgoraPackageName>Extensions.Av1Encoder</AgoraPackageName>
+    <AgoraMavenRepository>$(AgoraRtcMavenRepository)</AgoraMavenRepository>
     <AgoraGroupId>io.agora.rtc</AgoraGroupId>
     <AgoraArtifact>full-video-av1-codec-enc</AgoraArtifact>
     <!--

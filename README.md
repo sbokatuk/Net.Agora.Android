@@ -2,7 +2,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/Net.Agora.Video.Android?label=nuget)](https://www.nuget.org/packages/Net.Agora.Video.Android)
 [![Targets: net8.0 | net9.0 | net10.0](https://img.shields.io/badge/targets-net8.0%20%7C%20net9.0%20%7C%20net10.0-512BD4)](#packages)
-[![full-rtc-basic 4.6.4](https://img.shields.io/badge/full--rtc--basic-4.6.4-099DFD)](https://central.sonatype.com/artifact/io.agora.rtc/full-rtc-basic)
+[![full-rtc-basic 4.7.1](https://img.shields.io/badge/full--rtc--basic-4.7.1-099DFD)](https://download.agora.io/maven/io/agora/rtc/full-rtc-basic/maven-metadata.xml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 .NET for Android and .NET MAUI bindings for Agora's native Android SDKs.
@@ -11,9 +11,9 @@ Seven products are bound, from `net8.0-android` through `net10.0-android`:
 
 | Package | Native artifact | Use it when |
 | --- | --- | --- |
-| `Net.Agora.Video.Android` | [`io.agora.rtc:full-rtc-basic`](https://central.sonatype.com/artifact/io.agora.rtc/full-rtc-basic) | The app shows or sends video (also carries the full audio surface). |
-| `Net.Agora.Voice.Android` | [`io.agora.rtc:voice-rtc-basic`](https://central.sonatype.com/artifact/io.agora.rtc/voice-rtc-basic) | Audio only — the same engine built without the video pipeline, a ~20 MB smaller `.aar`. |
-| `Net.Agora.Signaling.Android` | [`io.agora:agora-rtm`](https://central.sonatype.com/artifact/io.agora/agora-rtm) | Realtime messaging (Signaling / RTM 2.x, its own 2.2.x version line) — coexists with either RTC package **from 2.2.6.3**; earlier versions break `RtcEngine.Create()` in an app that also references one (see the 2.2.6.3 release note). |
+| `Net.Agora.Video.Android` | [`io.agora.rtc:full-rtc-basic`](https://download.agora.io/maven/io/agora/rtc/full-rtc-basic/maven-metadata.xml) | The app shows or sends video (also carries the full audio surface). |
+| `Net.Agora.Voice.Android` | [`io.agora.rtc:voice-rtc-basic`](https://download.agora.io/maven/io/agora/rtc/voice-rtc-basic/maven-metadata.xml) | Audio only — the same engine built without the video pipeline, a ~20 MB smaller `.aar`. |
+| `Net.Agora.Signaling.Android` | [`io.agora.rtm:rtm-sdk-lite`](https://download.agora.io/maven/io/agora/rtm/rtm-sdk-lite/maven-metadata.xml) | Realtime messaging (Signaling / RTM 2.x, its own version line) — coexists with either RTC package **from 2.2.6.3**; earlier versions break `RtcEngine.Create()` in an app that also references one (see the 2.2.6.3 release note). |
 | `Net.Agora.Chat.Android` | [`io.agora.rtc:chat-sdk`](https://central.sonatype.com/artifact/io.agora.rtc/chat-sdk) | Persistent messaging (Chat / IM 1.x, its own version line) — coexists with everything else here. |
 | `Net.Agora.Whiteboard.Android` | [`com.github.netless-io:whiteboard-android`](https://jitpack.io/#netless-io/whiteboard-android) | The Interactive Whiteboard (2.16.x). A WebView SDK from JitPack, not Maven Central — it carries no native code, so it coexists with everything else here. |
 | `Net.Agora.Fastboard.Android` | [`com.github.netless-io:fastboard-android`](https://jitpack.io/#netless-io/fastboard-android) | netless's ready-made UI over the whiteboard (1.8.x) — a board with a working toolbar rather than a bare canvas. Depends on the row above. |

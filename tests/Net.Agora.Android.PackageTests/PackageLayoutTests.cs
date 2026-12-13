@@ -75,25 +75,16 @@ public class PackageLayoutTests
 
         var rtmAar = package.Entries.SingleOrDefault(e =>
             e.FullName.StartsWith($"lib/{tfm}/", StringComparison.Ordinal)
-            && e.Name.StartsWith("agora-rtm-", StringComparison.Ordinal));
-        Assert.True(rtmAar is not null, $"{packageId} carries no agora-rtm-*.aar for {tfm}.");
+            && e.Name.StartsWith("rtm-sdk-lite-", StringComparison.Ordinal));
+        Assert.True(rtmAar is not null, $"{packageId} carries no rtm-sdk-lite-*.aar for {tfm}.");
 
         using var rtmAarStream = Packages.ReadEntry(package, rtmAar!.FullName);
         using var rtmAarArchive = new ZipArchive(rtmAarStream, ZipArchiveMode.Read);
 
-        // agora-rtm's own .aar vendors an older libaosl.so, missing symbols (aosl_ref_magic and
-        // friends) the RTC engine needs — see AgoraStripNativeLibraryEntries in
-        // src/Agora.Binding.props. Left in place, an app referencing both this package and Video
-        // or Voice can end up with either aosl at lib/<abi>/libaosl.so depending on native-library
-        // merge order, and RtcEngine.Create() returns null silently when the older one wins.
-        var staleAosl = rtmAarArchive.Entries
-            .Where(e => e.FullName.StartsWith("jni/", StringComparison.Ordinal) && e.Name == "libaosl.so")
-            .ToList();
-        Assert.True(
-            staleAosl.Count == 0,
-            $"{packageId}'s agora-rtm .aar for {tfm} still bundles its own libaosl.so " +
-            $"({string.Join(", ", staleAosl.Select(e => e.FullName))}) — the native-library " +
-            "version conflict AgoraStripNativeLibraryEntries strips this to prevent would reintroduce itself.");
+        foreach (var abi in new[] { "arm64-v8a", "armeabi-v7a", "x86", "x86_64" })
+            Assert.NotNull(rtmAarArchive.GetEntry($"jni/{abi}/libagora-rtm-sdk.so"));
+        Assert.DoesNotContain(rtmAarArchive.Entries,
+            entry => entry.FullName.StartsWith("jni/", StringComparison.Ordinal) && entry.Name == "libaosl.so");
     }
 
     [Theory]

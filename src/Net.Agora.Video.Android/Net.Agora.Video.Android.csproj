@@ -9,6 +9,7 @@
       (XA4241) refuses to build unless every one of those plugins is also present. full-rtc-basic
       is Agora's own base artifact — RtcEngine and the core surface this package binds.
     -->
+    <AgoraMavenRepository>$(AgoraRtcMavenRepository)</AgoraMavenRepository>
     <AgoraGroupId>io.agora.rtc</AgoraGroupId>
     <AgoraArtifact>full-rtc-basic</AgoraArtifact>
     <AgoraNativeVersion>$(AgoraVideoVersion)</AgoraNativeVersion>
@@ -32,7 +33,7 @@
     when the two differ. One property is what makes "the same" mechanical rather than a promise.
   -->
   <ItemGroup>
-    <AgoraMavenArtifact Include="io.agora.infra:aosl" Version="$(AgoraAoslVersion)" Bind="false" />
+    <AgoraMavenArtifact Include="io.agora.infra:aosl" Version="$(AgoraAoslVersion)" Repository="$(AgoraRtcMavenRepository)" Bind="false" />
   </ItemGroup>
 
   <!--

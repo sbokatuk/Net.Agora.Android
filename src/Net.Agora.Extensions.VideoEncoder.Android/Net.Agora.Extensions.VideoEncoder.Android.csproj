@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <AgoraPackageName>Extensions.VideoEncoder</AgoraPackageName>
+    <AgoraMavenRepository>$(AgoraRtcMavenRepository)</AgoraMavenRepository>
     <AgoraGroupId>io.agora.rtc</AgoraGroupId>
     <AgoraArtifact>full-video-codec-enc</AgoraArtifact>
     <!--

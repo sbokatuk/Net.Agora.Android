@@ -95,7 +95,7 @@ public static class Packages
         (Voice, "voice-rtc-basic-", 20_000_000, 500_000, RtcCoreTypes, "IO.Agora.Rtc2", 200),
         // agora-rtm is a smaller product: a ~16 MB .aar and ~60 public types. The floors still
         // sit far above the net8 empty-shell failure mode (a few KB, zero bound types).
-        (Signaling, "agora-rtm-", 10_000_000, 100_000, SignalingCoreTypes, "IO.Agora.Rtm", 40),
+        (Signaling, "rtm-sdk-lite-", 10_000_000, 100_000, SignalingCoreTypes, "IO.Agora.Rtm", 40),
         // chat-sdk is a ~15 MB .aar (three .so files for four ABIs) binding ~350 public types
         // into a ~2 MB assembly. IO.Agora is deliberately *not* the legacy prefix to check: only
         // io.agora.chat is renamed, so the callback interfaces in the bare io.agora package keep

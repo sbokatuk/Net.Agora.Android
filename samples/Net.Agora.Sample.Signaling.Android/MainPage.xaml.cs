@@ -121,8 +121,7 @@ public partial class MainPage : ContentPage
             _client.Logout(null);
         }
 
-        // RtmClient is a process-wide singleton, released rather than disposed.
-        RtmClient.Release();
+        _client?.Release();
         _client = null;
         _channel = null;
         Append("logged out");
@@ -153,7 +152,7 @@ public partial class MainPage : ContentPage
 
     private void Reset()
     {
-        RtmClient.Release();
+        _client?.Release();
         _client = null;
         _channel = null;
         MainThread.BeginInvokeOnMainThread(() => LoginButton.IsEnabled = true);
