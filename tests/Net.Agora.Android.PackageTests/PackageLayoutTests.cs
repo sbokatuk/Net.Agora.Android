@@ -92,26 +92,26 @@ public class PackageLayoutTests
     public void Signaling_package_ships_the_same_aosl_version_as_the_rtc_bindings(string packageId, string tfm)
     {
         using var signaling = Packages.OpenPackage(packageId);
-        using var video = Packages.OpenPackage(Packages.Video);
+        var upstream = Assert.Single(signaling.Entries, entry =>
+            entry.FullName.StartsWith($"lib/{tfm}/aosl-", StringComparison.Ordinal)
+            && entry.Name.EndsWith(".aar", StringComparison.Ordinal));
+        using var stream = Packages.ReadEntry(signaling, upstream.FullName);
+        using var aar = new ZipArchive(stream, ZipArchiveMode.Read);
 
-        var signalingAosl = signaling.Entries.SingleOrDefault(e =>
-            e.FullName.StartsWith($"lib/{tfm}/", StringComparison.Ordinal)
-            && e.Name.StartsWith("aosl-", StringComparison.Ordinal));
-        var videoAosl = video.Entries.SingleOrDefault(e =>
-            e.FullName.StartsWith($"lib/{tfm}/", StringComparison.Ordinal)
-            && e.Name.StartsWith("aosl-", StringComparison.Ordinal));
-
-        Assert.True(signalingAosl is not null, $"{packageId} carries no aosl-*.aar for {tfm}.");
-        Assert.True(videoAosl is not null, $"{Packages.Video} carries no aosl-*.aar for {tfm}.");
-
-        // Directory.Build.props pins AgoraAoslVersion separately from AgoraVideoVersion/
-        // AgoraVoiceVersion because nothing ties them together — Video and Voice get aosl
-        // transitively through full-rtc-basic/voice-rtc-basic's own Maven dependency, Signaling
-        // through an explicit pin added purely to fix the stale-copy bug above. A version bump to
-        // either line that is not re-checked against the other would silently reintroduce the
-        // exact conflict AgoraStripNativeLibraryEntries exists to prevent — this is the check
-        // Directory.Build.props's AgoraAoslVersion comment promises.
-        Assert.Equal(videoAosl!.Name, signalingAosl!.Name);
+        foreach (var product in new[] { Packages.Video, Packages.Voice })
+        {
+            using var rtc = Packages.OpenPackage(product);
+            Assert.DoesNotContain(rtc.Entries, entry =>
+                entry.FullName.StartsWith($"lib/{tfm}/aosl-", StringComparison.Ordinal));
+            foreach (var (abi, rid) in new[] { ("arm64-v8a", "android-arm64"), ("armeabi-v7a", "android-arm"),
+                                               ("x86_64", "android-x64"), ("x86", "android-x86") })
+            {
+                using var expected = Packages.ReadEntry(aar, $"jni/{abi}/libaosl.so");
+                using var actual = Packages.ReadEntry(rtc, $"runtimes/{rid}/native/libaosl.so");
+                Assert.Equal(System.Security.Cryptography.SHA256.HashData(expected),
+                             System.Security.Cryptography.SHA256.HashData(actual));
+            }
+        }
     }
 
     [Theory]

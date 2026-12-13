@@ -73,7 +73,9 @@ sharing, and so on. Binding all of it pulls in features these packages expose no
 Android's Java dependency verification (`XA4241`) refuses to build unless every one of those
 plugins is present too. `io.agora.rtc:full-rtc-basic` / `voice-rtc-basic` are Agora's own base
 artifacts: `RtcEngine` and the core surface these packages bind, with exactly one dependency
-(`io.agora.infra:aosl`).
+(`io.agora.infra:aosl`). Starting with binding 4.7.1.2, Video and Voice ship this library as a
+NuGet runtime asset for each Android ABI. Apps mixing RTC 4.7.1 with the published Signaling
+2.2.6.3 binding then load the AOSL 1.3.16 required by RTC.
 
 Each project's `Transforms/Metadata.xml` removes the few internal implementation classes that
 `class-parse` cannot bind cleanly on its own — for Video the default camera/screen capturer, for
