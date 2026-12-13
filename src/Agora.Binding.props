@@ -276,4 +276,33 @@
     </ItemGroup>
   </Target>
 
+  <!-- RTC 4.7.1 needs aosl_ref_create_flags. A consumer that also references an older RTM
+       can otherwise pick the older libaosl.so from the first AAR in its graph. Give the
+       native loader the official RTC binary through NuGet's per-architecture runtime assets. -->
+  <Target Name="PackAgoraRtcAosl" AfterTargets="_IncludeAarInNuGetPackage"
+          Condition=" '$(AgoraPackageName)' == 'Video' Or '$(AgoraPackageName)' == 'Voice' ">
+    <ItemGroup>
+      <_AgoraAoslAar Include="@(TfmSpecificPackageFileWithRecursiveDir)"
+                     Condition=" '%(TfmSpecificPackageFileWithRecursiveDir.Filename)' == 'aosl-$(AgoraAoslVersion)' " />
+      <TfmSpecificPackageFileWithRecursiveDir Remove="@(_AgoraAoslAar)" />
+    </ItemGroup>
+    <Error Condition=" '@(_AgoraAoslAar->Count())' != '1' "
+           Text="Expected one aosl-$(AgoraAoslVersion).aar in the RTC binding package for $(TargetFramework)." />
+
+    <!-- The native bytes are identical across TFMs. The first TFM contributes them once. -->
+    <PropertyGroup>
+      <_AgoraFirstFramework>$(TargetFrameworks.Split(';').GetValue(0))</_AgoraFirstFramework>
+      <_PackAgoraAosl Condition=" '$(TargetFrameworks)' == '' Or '$(TargetFramework)' == '$(_AgoraFirstFramework)' ">true</_PackAgoraAosl>
+      <_AgoraAoslDir>$(IntermediateOutputPath)rtc-aosl/$(AgoraAoslVersion)/</_AgoraAoslDir>
+    </PropertyGroup>
+    <Unzip Condition=" '$(_PackAgoraAosl)' == 'true' " SourceFiles="@(_AgoraAoslAar)"
+           DestinationFolder="$(_AgoraAoslDir)" Include="jni/*/libaosl.so" />
+    <ItemGroup Condition=" '$(_PackAgoraAosl)' == 'true' ">
+      <TfmSpecificPackageFile Include="$(_AgoraAoslDir)jni/arm64-v8a/libaosl.so" PackagePath="runtimes/android-arm64/native/" />
+      <TfmSpecificPackageFile Include="$(_AgoraAoslDir)jni/armeabi-v7a/libaosl.so" PackagePath="runtimes/android-arm/native/" />
+      <TfmSpecificPackageFile Include="$(_AgoraAoslDir)jni/x86_64/libaosl.so" PackagePath="runtimes/android-x64/native/" />
+      <TfmSpecificPackageFile Include="$(_AgoraAoslDir)jni/x86/libaosl.so" PackagePath="runtimes/android-x86/native/" />
+    </ItemGroup>
+  </Target>
+
 </Project>

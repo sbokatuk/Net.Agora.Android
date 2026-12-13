@@ -16,9 +16,9 @@
       packaging changes while the native artifact stays put.
     -->
     <AgoraVideoVersion>4.7.1</AgoraVideoVersion>
-    <AgoraVideoBindingRevision>1</AgoraVideoBindingRevision>
+    <AgoraVideoBindingRevision>2</AgoraVideoBindingRevision>
     <AgoraVoiceVersion>4.7.1</AgoraVoiceVersion>
-    <AgoraVoiceBindingRevision>1</AgoraVoiceBindingRevision>
+    <AgoraVoiceBindingRevision>2</AgoraVoiceBindingRevision>
     <!--
       Signaling (RTM) is a different product with its own native version line — 2.2.x, nothing to
       do with the RTC 4.6.x line above. See build/BuildNugets.sh for how releases handle packages

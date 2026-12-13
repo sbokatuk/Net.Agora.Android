@@ -77,6 +77,7 @@ case "${VERSION}" in
     *-*) SIGNALING_VERSION="${AGORA_SIGNALING_PACKAGE_VERSION}-${VERSION#*-}" ;;
     *)   SIGNALING_VERSION="${AGORA_SIGNALING_PACKAGE_VERSION}" ;;
 esac
+SIGNALING_VERSION="${AGORA_TEST_SIGNALING_VERSION:-${SIGNALING_VERSION}}"
 
 # NuGet caches by package id + version, so rebuilding a version that was already restored once
 # silently reuses the stale copy. CI versions are unique, but locally you will re-pack the same
