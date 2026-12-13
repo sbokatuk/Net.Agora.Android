@@ -175,9 +175,25 @@ if [ "$MODE" = "print" ]; then
     exit 0
 fi
 
+# Agora Link distributes the Android client as a GitHub release asset.
+iot_version=$(sed -n 's|.*<AgoraIoTVersion>\([^<]*\)</AgoraIoTVersion>.*|\1|p' Directory.Build.props)
+iot_url=$(sed -n 's:.*<AgoraIoTArchiveUrl>\(.*\)</AgoraIoTArchiveUrl>.*:\1:p' src/Net.Agora.IoT.Android/*.csproj)
+iot_url=${iot_url//'$(AgoraIoTVersion)'/$iot_version}
+curl -fsSL --retry 3 "$iot_url" -o "$WORK/iotsdk20.aar"
+iot_actual=$(sha256_of "$WORK/iotsdk20.aar")
+if [ "$MODE" = "print" ]; then
+    echo "iotsdk20-$iot_version.aar  $iot_actual"
+elif [ "$iot_actual" != "$(cat "build/iotsdk20-$iot_version.sha256")" ]; then
+    echo "FAIL  iotsdk20-$iot_version.aar — SHA-256 mismatch" >&2
+    exit 1
+else
+    echo "ok    iotsdk20-$iot_version.aar"
+fi
+checked=$((checked + 1))
+
 if [ "$failures" -gt 0 ]; then
     echo "::error::$failures of $checked native artifacts do not match build/checksums.txt" >&2
     exit 1
 fi
 
-echo "all $checked native artifacts match build/checksums.txt"
+echo "all $checked native artifacts match their pinned SHA-256"

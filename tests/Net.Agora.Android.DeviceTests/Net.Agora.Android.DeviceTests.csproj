@@ -10,8 +10,7 @@
       flavor anyway so that its failure cannot hide behind, or be caused by, another product's
       much larger payload. One product per app, always.
 
-      IoT is deliberately not a flavor: io.agora:iotsdk bundles whole private copies of the RTC and
-      RTM SDKs, so it is exclusive with everything, and only io.agora.iotlink is bound.
+      IoT carries private RTC and RTM engines and runs separately on Android ARM.
     -->
     <AgoraDevicePackage Condition=" '$(AgoraDevicePackage)' == '' ">Video</AgoraDevicePackage>
     <AgoraDeviceTargetFramework Condition=" '$(AgoraDeviceTargetFramework)' == '' ">net9.0-android35.0</AgoraDeviceTargetFramework>
@@ -32,6 +31,7 @@
       by call. Compiling them out rather than tolerating those codes keeps a video failure on the
       Video package a hard failure.
     -->
+    <DefineConstants Condition=" '$(AgoraDevicePackage)' == 'IoT' ">$(DefineConstants);AGORA_IOT</DefineConstants>
     <DefineConstants Condition=" '$(AgoraDevicePackage)' == 'Video' Or '$(AgoraDevicePackage)' == 'Voice' ">$(DefineConstants);AGORA_RTC</DefineConstants>
     <DefineConstants Condition=" '$(AgoraDevicePackage)' == 'Voice' ">$(DefineConstants);AGORA_VOICE</DefineConstants>
     <DefineConstants Condition=" '$(AgoraDevicePackage)' == 'Signaling' ">$(DefineConstants);AGORA_SIGNALING</DefineConstants>
@@ -103,6 +103,7 @@
     would prove nothing about. See NuGet.config for the local feed.
   -->
   <PropertyGroup>
+    <AgoraDevicePackageVersion Condition=" '$(AgoraDevicePackageVersion)' == '' And '$(AgoraDevicePackage)' == 'IoT' ">$(AgoraIoTVersion).$(AgoraIoTBindingRevision)</AgoraDevicePackageVersion>
     <AgoraDevicePackageVersion Condition=" '$(AgoraDevicePackageVersion)' == '' And '$(AgoraDevicePackage)' == 'Voice' ">$(AgoraVoiceVersion).$(AgoraVoiceBindingRevision)</AgoraDevicePackageVersion>
     <AgoraDevicePackageVersion Condition=" '$(AgoraDevicePackageVersion)' == '' And '$(AgoraDevicePackage)' == 'Signaling' ">$(AgoraSignalingVersion).$(AgoraSignalingBindingRevision)</AgoraDevicePackageVersion>
     <AgoraDevicePackageVersion Condition=" '$(AgoraDevicePackageVersion)' == '' And '$(AgoraDevicePackage)' == 'Chat' ">$(AgoraChatVersion).$(AgoraChatBindingRevision)</AgoraDevicePackageVersion>
@@ -192,7 +193,7 @@
     that never existed. Say what actually went wrong instead.
   -->
   <PropertyGroup>
-    <AgoraDeviceFlavors>;Video;Voice;Signaling;Chat;Whiteboard;Fastboard;</AgoraDeviceFlavors>
+    <AgoraDeviceFlavors>;Video;Voice;Signaling;Chat;Whiteboard;Fastboard;IoT;</AgoraDeviceFlavors>
   </PropertyGroup>
 
   <Target Name="_AgoraValidateDevicePackage" BeforeTargets="BeforeBuild">

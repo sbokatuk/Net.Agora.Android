@@ -4,21 +4,23 @@
              x:Class="Net.Agora.Sample.IoT.Android.MainPage"
              Title="Net.Agora IoT (Android)">
 
-    <Grid Padding="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,*">
+    <Grid Padding="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
 
         <Label Grid.Row="0" FontAttributes="Bold"
-               Text="Agora IoT — Android only. There is no iOS SDK for this product, so there is no cross-platform client." />
+               Text="Connect using your Agora Link project credentials." />
 
         <Entry x:Name="AppIdEntry" Grid.Row="1" Placeholder="App ID (from the Agora Console)" />
-        <Entry x:Name="ProjectIdEntry" Grid.Row="2" Placeholder="IoT project id" />
+        <Entry x:Name="NodeIdEntry" Grid.Row="2" Placeholder="Local node ID" />
 
-        <HorizontalStackLayout Grid.Row="3" Spacing="8">
+        <Entry x:Name="TokenEntry" Grid.Row="3" Placeholder="Node token" IsPassword="True" />
+
+        <HorizontalStackLayout Grid.Row="4" Spacing="8">
             <Button x:Name="InitButton" Text="Initialise" Clicked="OnInitClicked" />
-            <Button x:Name="StateButton" Text="State" Clicked="OnStateClicked" IsEnabled="False" />
+            <Button x:Name="StateButton" Text="Connections" Clicked="OnStateClicked" IsEnabled="False" />
             <Button x:Name="ReleaseButton" Text="Release" Clicked="OnReleaseClicked" IsEnabled="False" />
         </HorizontalStackLayout>
 
-        <ScrollView Grid.Row="4">
+        <ScrollView Grid.Row="5">
             <Label x:Name="StatusLabel" FontFamily="OpenSansRegular" FontSize="12" />
         </ScrollView>
 
