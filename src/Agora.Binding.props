@@ -121,7 +121,7 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
-    <AgoraMavenArtifact Include="$(AgoraGroupId):$(AgoraArtifact)"
+    <AgoraMavenArtifact Include="$(AgoraGroupId):$(AgoraArtifact)" Condition="'$(AgoraGroupId)' != ''"
                         Version="$(AgoraNativeVersion)"
                         Bind="$(AgoraBindArtifact)"
                         Repository="$(AgoraMavenRepository)"
@@ -154,7 +154,7 @@
     is not where the file ends up.
   -->
   <Target Name="DownloadAgoraMavenArtifacts"
-          Condition=" '$(AgoraSupportsMavenLibrary)' != 'true' "
+          Condition=" '$(AgoraSupportsMavenLibrary)' != 'true' And '@(AgoraMavenArtifact)' != '' "
           BeforeTargets="_MavenRestore;_CategorizeAndroidLibraries">
     <PropertyGroup>
       <_AgoraArtifactDirectory>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(IntermediateOutputPath)'))maven</_AgoraArtifactDirectory>

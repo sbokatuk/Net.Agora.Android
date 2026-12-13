@@ -21,7 +21,7 @@ RTC	Agora RTC (Video)	maven	AgoraVideoVersion	io.agora.rtc:full-rtc-basic:aar@ht
 RTC	Agora RTC (Voice)	maven	AgoraVoiceVersion	io.agora.rtc:voice-rtc-basic:aar@https://download.agora.io/maven	-
 Signaling	Agora Signaling (RTM)	maven	AgoraSignalingVersion	io.agora.rtm:rtm-sdk-lite:aar@https://download.agora.io/maven	-
 Chat	Agora Chat	maven	AgoraChatVersion	io.agora.rtc:chat-sdk:aar	-
-IoT	Agora IoT	maven	AgoraIoTVersion	io.agora:iotsdk:aar	-
+IoT	Agora IoT	github-release	AgoraIoTVersion	AgoraIO-Community/ag-iot-android-app:s/^release_//	https://github.com/AgoraIO-Community/ag-iot-android-app/releases/download/release_{version}/iotsdk20-release.aar
 # netless's, not Agora's own, and resolved from JitPack rather than Central - see the projects'
 # .csproj files. JitPack builds on demand, so a tag can exist there before any artifact does;
 # the download confirmation is what keeps that from being reported as a release.

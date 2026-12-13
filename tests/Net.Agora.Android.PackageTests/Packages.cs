@@ -54,9 +54,8 @@ public static class Packages
     [
         "Agora.IoT.AIotAppSdkFactory",
         "Agora.IoT.IAgoraIotAppSdk",
-        "Agora.IoT.ICallkitMgr",
-        "Agora.IoT.IDeviceMgr",
-        "Agora.IoT.IAccountMgr",
+        "Agora.IoT.IConnectionMgr",
+        "Agora.IoT.IConnectionObj",
     ];
 
     /// <summary>The types a consumer of the Whiteboard binding starts with.</summary>
@@ -101,10 +100,8 @@ public static class Packages
         // io.agora.chat is renamed, so the callback interfaces in the bare io.agora package keep
         // their generated IO.Agora namespace — see the binding's csproj.
         (Chat, "chat-sdk-", 10_000_000, 500_000, ChatCoreTypes, "IO.Agora.Chat", 200),
-        // iotsdk is the biggest .aar here by far — 80 MB, because it bundles private copies of the
-        // RTC and Signaling SDKs — but the *bound* surface is the smallest of the four, since
-        // everything except io.agora.iotlink is removed (Transforms/Metadata.xml).
-        (IoT, "iotsdk-", 50_000_000, 200_000, IoTCoreTypes, "IO.Agora.Iotlink", 40),
+        // The 2.x client exposes its factory, connection API, and supporting types.
+        (IoT, "iotsdk20-", 50_000_000, 70_000, IoTCoreTypes, "IO.Agora.Iotlink", 8),
         // The one .aar here with no native code at all: the Interactive Whiteboard is a WebView
         // SDK, so its 1 MB .aar is Java and a JS bundle. Its floors are correspondingly low.
         (Whiteboard, "whiteboard-android-", 500_000, 300_000, WhiteboardCoreTypes, "Com.Herewhite.Sdk", 100),
