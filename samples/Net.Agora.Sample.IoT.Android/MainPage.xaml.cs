@@ -3,20 +3,7 @@ using Agora.IoT;
 
 namespace Net.Agora.Sample.IoT.Android;
 
-/// <summary>
-/// The smallest thing that proves <c>Net.Agora.IoT.Android</c> is a working binding: it
-/// initialises the SDK against an App ID and an IoT project id, reports the state machine, and
-/// releases it again.
-///
-/// Deliberately no further than that. Everything past initialisation — pairing a device, placing a
-/// call to it, reading its alarms — needs a provisioned Agora IoT project with real hardware
-/// behind it, and the device-messaging half routes through AWS IoT Core, whose Android SDK has no
-/// .NET binding and is not referenced here. See the package's own description.
-///
-/// There is no iOS half of this sample, and no cross-platform client, because Agora ships no iOS
-/// IoT SDK. This app also cannot reference any other Net.Agora package: the IoT .aar bundles its
-/// own copies of the RTC and Signaling SDKs, so a second one fails the dex merge.
-/// </summary>
+/// <summary>Initialize the Agora Link client, inspect its connections, and release it.</summary>
 public partial class MainPage : ContentPage
 {
     private readonly StringBuilder _log = new();
@@ -27,17 +14,18 @@ public partial class MainPage : ContentPage
         InitializeComponent();
 
         SamplePrefill.Fill(AppIdEntry, "AppId");
-        SamplePrefill.Fill(ProjectIdEntry, "IoTProjectId");
+        SamplePrefill.Fill(NodeIdEntry, "IoTNodeId");
     }
 
     private void OnInitClicked(object sender, EventArgs e)
     {
         var appId = AppIdEntry.Text?.Trim();
-        var projectId = ProjectIdEntry.Text?.Trim();
+        var nodeId = NodeIdEntry.Text?.Trim();
+        var token = TokenEntry.Text?.Trim();
 
-        if (string.IsNullOrEmpty(appId) || string.IsNullOrEmpty(projectId))
+        if (string.IsNullOrEmpty(appId) || string.IsNullOrEmpty(nodeId) || string.IsNullOrEmpty(token))
         {
-            Append("enter an App ID and an IoT project id first");
+            Append("Enter the app ID, local node ID and node token.");
             return;
         }
 
@@ -53,8 +41,9 @@ public partial class MainPage : ContentPage
         var parameters = new IAgoraIotAppSdk.InitParam
         {
             MContext = Platform.CurrentActivity?.ApplicationContext,
-            MRtcAppId = appId,
-            MProjectID = projectId,
+            MAppId = appId,
+            MLocalNodeId = nodeId,
+            MLocalNodeToken = token,
         };
 
         var result = sdk.Initialize(parameters);
@@ -78,10 +67,8 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        // The SDK's own SDK_STATE_* constants, spelled out rather than printed raw — the numbers
-        // on their own say nothing.
-        var state = _sdk.StateMachine;
-        Append($"state machine: {state} ({Describe(state)})");
+        var connections = _sdk.ConnectionMgr?.ConnectionList;
+        Append($"SDK {_sdk.SdkVersion}, active connections: {connections?.Count ?? 0}");
     }
 
     private void OnReleaseClicked(object sender, EventArgs e)
@@ -94,16 +81,6 @@ public partial class MainPage : ContentPage
         StateButton.IsEnabled = false;
         ReleaseButton.IsEnabled = false;
     }
-
-    private static string Describe(int state) => state switch
-    {
-        IAgoraIotAppSdk.SdkStateInvalid => "invalid",
-        IAgoraIotAppSdk.SdkStateReady => "ready — initialised, not logged in",
-        IAgoraIotAppSdk.SdkStateLogining => "logging in",
-        IAgoraIotAppSdk.SdkStateLogouting => "logging out",
-        IAgoraIotAppSdk.SdkStateRunning => "running",
-        _ => "unknown",
-    };
 
     private void Append(string message) => MainThread.BeginInvokeOnMainThread(() =>
     {

@@ -17,7 +17,7 @@ Seven products are bound, from `net8.0-android` through `net10.0-android`:
 | `Net.Agora.Chat.Android` | [`io.agora.rtc:chat-sdk`](https://central.sonatype.com/artifact/io.agora.rtc/chat-sdk) | Persistent messaging (Chat / IM 1.x, its own version line) — coexists with everything else here. |
 | `Net.Agora.Whiteboard.Android` | [`com.github.netless-io:whiteboard-android`](https://jitpack.io/#netless-io/whiteboard-android) | The Interactive Whiteboard (2.16.x). A WebView SDK from JitPack, not Maven Central — it carries no native code, so it coexists with everything else here. |
 | `Net.Agora.Fastboard.Android` | [`com.github.netless-io:fastboard-android`](https://jitpack.io/#netless-io/fastboard-android) | netless's ready-made UI over the whiteboard (1.8.x) — a board with a working toolbar rather than a bare canvas. Depends on the row above. |
-| `Net.Agora.IoT.Android` | [`io.agora:iotsdk`](https://central.sonatype.com/artifact/io.agora/iotsdk) | Agora IoT devices (1.3.x). **Android only** — there is no iOS SDK, so no cross-platform client — and **exclusive with every package above**, whose native artifacts it bundles its own copies of. |
+| `Net.Agora.IoT.Android` | [Agora Link Android client](https://github.com/AgoraIO-Community/ag-iot-android-app/releases/tag/release_2.1.2) | Connect to Agora IoT devices and control streams. Use a separate app from the RTC and Signaling bindings because Agora Link embeds both engines. |
 
 Alongside them, twelve `Net.Agora.Extensions.<Name>.Android` packages carry the RTC SDK's optional
 features — AI noise suppression, virtual background, spatial audio, the video enhancement filters,
