@@ -64,7 +64,7 @@ public partial class MainPage : ContentPage
             _channel = channel;
 
             _client.MessageEvent += OnMessage;
-            _client.ConnectionStateChanged += (_, change) => Append($"connection: {change.State}");
+            _client.LinkStateEvent += (_, change) => Append($"connection: {change.Event.CurrentState}");
             _client.TokenPrivilegeWillExpire += (_, _) => Append("token expires soon — renew it");
 
             // Falls back to the App ID as the token when the field is left blank — an
